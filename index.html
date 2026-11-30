@@ -529,20 +529,22 @@ input[type="text"], input[type="email"], input[type="password"], input[type="dat
   /* 20 px/mm sobre el papel postal de la Selphy (100 x 148 mm = 2000 x 2960 px). La tira es media hoja. */
   /* La hoja final mide 100 x 148 mm (2000 x 2960 px a 20 px/mm; la tira es media hoja) y lleva un borde blanco
      de 4 mm (80 px) a cada lado. Estas medidas son las del diseño interior, dentro de ese borde. */
-  var BORDER = 80;
+  /* borde blanco: 4 mm (80 px) arriba y a los lados, 7 mm (140 px) abajo.
+     En la hoja acostada (1 horizontal) los 7 mm van a izquierda y derecha, porque al imprimir se gira. */
+  function borders(fmt) { return fmt === "unah" ? { t: 80, b: 80, l: 140, r: 140 } : { t: 80, b: 140, l: 80, r: 80 }; }
   var LAYOUTS = {
-    tira:  { w: 840,  h: 2800, top: 420, foot: 2360, k: 0.9,  name: "Tira de 3",      slots: [[110, 420, 620, 620], [110, 1080, 620, 620], [110, 1740, 620, 620]] },
-    una:   { w: 1840, h: 2800, top: 400, foot: 2240, k: 1.35, name: "Una foto",       slots: [[130, 400, 1580, 1840]] },
-    horiz: { w: 1840, h: 2800, top: 400, foot: 2400, k: 1.35, name: "2 horizontales", slots: [[150, 400, 1540, 980], [150, 1420, 1540, 980]] },
-    unah:  { w: 2800, h: 1840, top: 300, foot: 1526, k: 1.2,  name: "1 horizontal",   slots: [[310, 300, 2180, 1226]] },
-    media: { w: 1840, h: 1320, top: 230, foot: 1085, k: 0.85, name: "Horizontal doble", slots: [[160, 230, 1520, 855]] }
+    tira:  { w: 840,  h: 2740, top: 420, foot: 2360, k: 0.9,  name: "Tira de 3",      slots: [[110, 420, 620, 620], [110, 1080, 620, 620], [110, 1740, 620, 620]] },
+    una:   { w: 1840, h: 2740, top: 400, foot: 2240, k: 1.35, name: "Una foto",       slots: [[130, 400, 1580, 1840]] },
+    horiz: { w: 1840, h: 2740, top: 400, foot: 2360, k: 1.35, name: "2 horizontales", slots: [[150, 400, 1540, 960], [150, 1400, 1540, 960]] },
+    unah:  { w: 2680, h: 1840, top: 300, foot: 1526, k: 1.2,  name: "1 horizontal",   slots: [[250, 300, 2180, 1226]] },
+    media: { w: 1840, h: 1260, top: 220, foot: 1030, k: 0.85, name: "Horizontal doble", slots: [[200, 220, 1440, 810]] }
   };
   var TPL_NOTES = {
-    tira: "Plantilla propia: 840 × 2800 px (la app le agrega el borde blanco de 4 mm). Fotos de 620 × 620 px a 110 px del borde izquierdo, con tope en 420, 1080 y 1740 px. Texto arriba hasta 420 px y abajo desde 2360 px.",
-    una: "Plantilla propia: 1840 × 2800 px (la app le agrega el borde blanco de 4 mm). Foto de 1580 × 1840 px a 130 px de la izquierda y 400 px de arriba. Texto abajo desde 2240 px.",
-    horiz: "Plantilla propia: 1840 × 2800 px (la app le agrega el borde blanco de 4 mm). Fotos de 1540 × 980 px a 150 px de la izquierda, con tope en 400 y 1420 px. Texto abajo desde 2400 px.",
-    media: "Plantilla propia: 1840 × 1320 px (la app le agrega el borde blanco de 4 mm; se imprimen dos por hoja). Foto de 1520 × 855 px a 160 px de la izquierda y 230 px de arriba. Texto abajo desde 1085 px.",
-    unah: "Plantilla propia acostada: 2800 × 1840 px (la app le agrega el borde blanco de 4 mm). Foto de 2180 × 1226 px a 310 px de la izquierda y 300 px de arriba. Texto abajo desde 1526 px."
+    tira: "Plantilla propia: 840 × 2740 px (la app agrega el borde blanco). Fotos de 620 × 620 px a 110 px del borde izquierdo, con tope en 420, 1080 y 1740 px. Texto arriba hasta 420 px y abajo desde 2360 px.",
+    una: "Plantilla propia: 1840 × 2740 px (la app agrega el borde blanco). Foto de 1580 × 1840 px a 130 px de la izquierda y 400 px de arriba. Texto abajo desde 2240 px.",
+    horiz: "Plantilla propia: 1840 × 2740 px (la app agrega el borde blanco). Fotos de 1540 × 960 px a 150 px de la izquierda, con tope en 400 y 1400 px. Texto abajo desde 2360 px.",
+    media: "Plantilla propia: 1840 × 1260 px (la app agrega el borde blanco; se imprimen dos por hoja). Foto de 1440 × 810 px a 200 px de la izquierda y 220 px de arriba. Texto abajo desde 1030 px.",
+    unah: "Plantilla propia acostada: 2680 × 1840 px (la app agrega el borde blanco). Foto de 2180 × 1226 px a 250 px de la izquierda y 300 px de arriba. Texto abajo desde 1526 px."
   };
   var TEMPLATES = {
     boda:    [["boda-1", "Floral acuarela"], ["boda-2", "Blanco y oro"], ["boda-3", "Verde salvia"], ["boda-4", "Jardín blanco"], ["boda-5", "Rosa empolvado"]],
@@ -739,12 +741,13 @@ input[type="text"], input[type="email"], input[type="password"], input[type="dat
     return c;
   }
   /* agrega el borde blanco de 4 mm alrededor del diseño */
-  function framed(inner, target) {
-    var c = target || document.createElement("canvas"); c.width = inner.width + 2 * BORDER; c.height = inner.height + 2 * BORDER;
-    var x = c.getContext("2d"); x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, c.width, c.height); x.drawImage(inner, BORDER, BORDER);
+  function framed(inner, target, fmt) {
+    var m = borders(fmt), c = target || document.createElement("canvas");
+    c.width = inner.width + m.l + m.r; c.height = inner.height + m.t + m.b;
+    var x = c.getContext("2d"); x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, c.width, c.height); x.drawImage(inner, m.l, m.t);
     return c;
   }
-  function renderPreview(ev, canvas, shots) { framed(compose(ev, shots, null), canvas); getBg(ev, function (bg) { framed(compose(ev, shots, bg), canvas); }); }
+  function renderPreview(ev, canvas, shots) { framed(compose(ev, shots, null), canvas, ev.format); getBg(ev, function (bg) { framed(compose(ev, shots, bg), canvas, ev.format); }); }
   function sheetOf(ev, c) {
     /* la tira se imprime doble lado a lado y la horizontal doble, una encima de la otra */
     var s = document.createElement("canvas"), x;
@@ -783,7 +786,7 @@ input[type="text"], input[type="email"], input[type="password"], input[type="dat
       card.appendChild(info); box.appendChild(card);
       dbCount(ev.id).then(function (n) { if (n) { meta.textContent += " · " + n + (n === 1 ? " foto" : " fotos"); ph.textContent = "Fotos (" + n + ")"; } });
       getBg(ev, function (bg) {
-        var full = framed(compose(ev, null, bg)), k = 160 / full.width;
+        var full = framed(compose(ev, null, bg), null, ev.format), k = 160 / full.width;
         cv.width = Math.round(full.width * k); cv.height = Math.round(full.height * k);
         cv.style.width = ((ev.format === "unah" || ev.format === "media") ? 110 : ev.format === "tira" ? 60 : 82) + "px";
         cv.getContext("2d").drawImage(full, 0, 0, cv.width, cv.height);
@@ -956,7 +959,7 @@ input[type="text"], input[type="email"], input[type="password"], input[type="dat
         im.src = URL.createObjectURL(r.blob); im.alt = "Foto del evento"; b.appendChild(im);
         b.onclick = function () {
           photoBlob = r.blob; photoPrint = null; $("photoImg").src = im.src; $("photoModal").hidden = false;
-          sheetFromBlob(r.blob).then(function (sh) { if (photoBlob === r.blob) photoPrint = { file: new File([sh.blob], "imprimir-micabina.jpg", { type: "image/jpeg" }), url: URL.createObjectURL(sh.blob), land: sh.land }; });
+          sheetFromBlob(r.blob, r.fmt).then(function (sh) { if (photoBlob === r.blob) photoPrint = { file: new File([sh.blob], "imprimir-micabina.jpg", { type: "image/jpeg" }), url: URL.createObjectURL(sh.blob), land: sh.land }; });
         };
         grid.appendChild(b);
       });
@@ -1265,20 +1268,18 @@ input[type="text"], input[type="email"], input[type="password"], input[type="dat
   }
 
   /* hoja de impresión desde una foto guardada: si es una tira, se pone doble */
-  function sheetFromBlob(blob) {
+  function sheetFromBlob(blob, fmt) {
     return new Promise(function (res) {
       var url = URL.createObjectURL(blob), img = new Image();
       img.onload = function () {
         var w = img.naturalWidth, h = img.naturalHeight;
         URL.revokeObjectURL(url);
         var c = document.createElement("canvas"), x, r = w / h, land = false;
-        if (r < 0.45) { c.width = w * 2; c.height = h; x = c.getContext("2d"); x.drawImage(img, 0, 0); x.drawImage(img, w, 0); }          /* tira */
-        else if (r > 1.25 && r < 1.45) { c.width = w; c.height = h * 2; x = c.getContext("2d"); x.drawImage(img, 0, 0); x.drawImage(img, 0, h); } /* horizontal doble */
+        var isTira = fmt ? fmt === "tira" : r < 0.45, isMedia = fmt ? fmt === "media" : (r > 1.25 && r < 1.45);
+        if (isTira) { c.width = w * 2; c.height = h; x = c.getContext("2d"); x.drawImage(img, 0, 0); x.drawImage(img, w, 0); }
+        else if (isMedia) { c.width = w; c.height = h * 2; x = c.getContext("2d"); x.drawImage(img, 0, 0); x.drawImage(img, 0, h); }
         else { c.width = w; c.height = h; x = c.getContext("2d"); x.drawImage(img, 0, 0); land = w > h; }
-        canvasBlob(c).then(function (b) { res({ blob: b, land: land }); });        if (w / h > 0.45) return withDpi(blob).then(function (b) { res({ blob: b, land: w > h }); });
-        var c = document.createElement("canvas"); c.width = w * 2; c.height = h;
-        var x = c.getContext("2d"); x.drawImage(img, 0, 0); x.drawImage(img, w, 0);
-        canvasBlob(c).then(function (b) { res({ blob: b, land: false }); });
+        canvasBlob(c).then(function (b) { res({ blob: b, land: land }); });
       };
       img.onerror = function () { URL.revokeObjectURL(url); res({ blob: blob, land: false }); };
       img.src = url;
@@ -1290,7 +1291,7 @@ input[type="text"], input[type="email"], input[type="password"], input[type="dat
   function finishSession() {
     stopStream(); $("camStep").textContent = "Revelando…";
     getBg(curEv, function (bg) {
-      var page = framed(compose(curEv, shots, bg)), sheet = sheetOf(curEv, page);
+      var page = framed(compose(curEv, shots, bg), null, curEv.format), sheet = sheetOf(curEv, page);
       /* la foto que se ve, guarda y envía es una sola tira; la hoja de impresión puede llevar dos */
       canvasBlob(page).then(function (blob) {
         if (!blob) { toast("No se pudo armar la foto."); showAttract(); return; }

@@ -1,13 +1,10 @@
-MI CABINA - actualización (borde blanco de 4 mm + Horizontal doble)
-====================================================================
-Todas las plantillas cambiaron de medida, así que hay que subirlas otra vez.
-GitHub acepta 100 archivos por vez: súbelo en DOS tandas, desde la página
-principal del repositorio (Add file > Upload files):
+MI CABINA — actualización (borde inferior de 7 mm + reimpresión doble)
 
-TANDA 1: index.html, sw.js, qr.js, manifest.webmanifest, logo.png,
-         apple-touch-icon.png, icon-192.png, icon-512.png, LEEME.txt
-         y las carpetas tira, una y horiz.          -> Commit changes
-TANDA 2: las carpetas unah y media.                  -> Commit changes
+Cambiaron TODAS las plantillas, así que hay que subir todo en dos tandas
+(GitHub acepta máximo 100 archivos por tanda):
 
-Luego, en el iPad: cierra Mi Cabina del todo, ábrela dos veces y en
-Ajustes toca "Preparar para usar sin internet".
+1) En el repositorio lacabinita: Add file → Upload files.
+   Tanda 1: arrastra index.html, sw.js, qr.js, manifest.webmanifest, logo.png,
+   los íconos (.png) y las carpetas tira, una y horiz. Commit changes.
+2) Tanda 2: arrastra las carpetas unah y media. Commit changes.
+3) Espera 1–2 minutos, abre la app en el iPad, ciérrala del todo y ábrela otra vez.
